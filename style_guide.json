@@ -1,0 +1,28 @@
+{
+  "brand_name": "Acme Cloud",
+  "tone": "Friendly, clear, and confident. Speak directly to the reader using \"you\". Avoid corporate jargon, hype, and hedging. Prefer short, plain sentences over long, formal ones. Be encouraging without overpromising.",
+  "banned_words": [
+    "synergy",
+    "leverage",
+    "disrupt",
+    "revolutionary",
+    "world-class",
+    "cutting-edge",
+    "seamless",
+    "utilize"
+  ],
+  "banned_phrases": [
+    "best in class",
+    "think outside the box",
+    "move the needle",
+    "low-hanging fruit",
+    "at the end of the day"
+  ],
+  "terminology": [
+    { "avoid": "user", "prefer": "customer", "reason": "We speak about the people we serve as customers, not users." },
+    { "avoid": "users", "prefer": "customers", "reason": "Plural form of the customer terminology rule." },
+    { "avoid": "click here", "prefer": "select the link", "reason": "Accessibility: link text should describe its destination." },
+    { "avoid": "log in", "prefer": "sign in", "reason": "Acme Cloud standardizes on \"sign in\"." },
+    { "avoid": "login", "prefer": "sign in", "reason": "Use \"sign in\" as a verb; reserve \"login\" only for the noun where unavoidable." }
+  ]
+}
