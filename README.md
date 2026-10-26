@@ -9,9 +9,10 @@ their results clearly separated in the report:
 2. **LLM judgement** (subjective) — how well the document's *tone and voice*
    match the brand, using the Claude API. See `llm_judge.py`.
 
-   > ⚠️ The LLM check is **stubbed out for now**. `llm_judge.py` defines the
-   > function signature and return shape but does not call Claude yet — API
-   > key handling and the real request will be wired up in a later step.
+   > `llm_judge.py` makes a real Anthropic API call to judge tone and voice
+   > against the style guide's `tone` description. It reads the API key from
+   > the `ANTHROPIC_API_KEY` environment variable; if the key is missing or
+   > the request fails, it returns an error judgement instead of crashing.
 
 ## Project structure
 
@@ -21,7 +22,7 @@ brand-consistency-checker/
 ├── requirements.txt     # python-docx, anthropic
 ├── style_guide.json     # example brand rules: banned words/phrases, terminology, tone
 ├── rules.py             # deterministic rule-based checks
-├── llm_judge.py         # Claude-based tone/voice judge (currently a stub)
+├── llm_judge.py         # Claude-based tone/voice judge
 ├── checker.py           # main script: reads a .docx, runs both checks, prints a report
 ├── tests/
 │   └── test_rules.py    # pytest tests for the rule-based checks
@@ -54,7 +55,7 @@ python checker.py sample_docs/example.docx --style-guide my_guide.json
 ```
 
 The report is printed in two sections — rule-based findings first, then the
-LLM tone/voice judgement (currently a clearly-labelled placeholder).
+LLM tone/voice judgement.
 
 The script exits with status `1` if any rule-based issues were found and `0`
 if the document is clean, which is convenient for scripting or CI.
@@ -88,7 +89,5 @@ whitespace, terminology suggestions, and the combined entry point).
 
 ## Next steps
 
-- Wire up the real Claude API call in `llm_judge.py` (including API key
-  handling) so the tone/voice judgement runs for real.
 - Report line/paragraph numbers alongside each rule-based finding.
 - Optionally extend `read_docx` in `checker.py` to cover tables and headers.
